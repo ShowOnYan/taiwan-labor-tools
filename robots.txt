@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://showonyan.github.io/taiwan-labor-tools/sitemap.xml
