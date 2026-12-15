@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="免費 2026 資遣費試算：依勞工退休金條例第 12 條（新制每滿 1 年 0.5 個月平均工資、上限 6 個月）、勞動基準法第 16 條預告期間與謀職假、第 38 條未休特休折現，即時試算離職／資遣結清總額，純前端離線運算、不上傳薪資資料。">
+<meta property="og:title" content="2026 資遣費試算｜離職特休折現、預告期間工資 - 離職／資遣費與特休結清試算器">
+<meta property="og:description" content="新制資遣費計算、預告期間 10／20／30 日、未休特休折現，一次結清試算。純本機運算，薪資資料不上傳。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://showonyan.github.io/taiwan-labor-tools/severance.html">
+<meta property="og:url" content="https://showonyan.github.io/taiwan-labor-tools/severance.html">
+<title>2026 資遣費試算｜離職特休折現、預告期間工資 - 離職／資遣費與特休結清試算器</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2026 離職／資遣費與特休結清試算器","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"依勞工退休金條例第 12 條、勞動基準法第 16、17、38 條試算資遣費、預告期間工資與未休特休折現。"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"新制資遣費怎麼算？","acceptedAnswer":{"@type":"Answer","text":"適用勞退新制年資，依勞工退休金條例第 12 條，每滿 1 年發給 0.5 個月平均工資，未滿 1 年按比例計給，最高以 6 個月平均工資為限，雇主應於終止勞動契約後 30 日內發給。"}},
+{"@type":"Question","name":"資遣預告期間是幾天？","acceptedAnswer":{"@type":"Answer","text":"依勞動基準法第 16 條：繼續工作 3 個月以上未滿 1 年，10 日前預告；1 年以上未滿 3 年，20 日前；3 年以上，30 日前。未依規定期間預告者，雇主應給付預告期間工資。預告期間內勞工每週得請謀職假最多 2 日，工資照給。"}},
+{"@type":"Question","name":"離職時未休特休怎麼折現？","acceptedAnswer":{"@type":"Answer","text":"依勞動基準法第 38 條，契約終止時未休畢之特別休假，雇主應發給工資；月薪制以契約終止前最近一個月正常工作時間所得工資除以 30 為一日工資，乘以未休日數。"}},
+{"@type":"Question","name":"自請離職有資遣費嗎？","acceptedAnswer":{"@type":"Answer","text":"原則上沒有。依勞動基準法第 18 條，勞工依第 15 條自請離職者，不得向雇主請求預告期間工資及資遣費；但未休特休仍應折發工資。"}}
+]}
+</script>
+<style>
+:root{--bg:#f6f4ef;--surface:#fff;--surface-subtle:#faf8f4;--ink:#1c242b;--ink2:#4c5a67;--muted:#6e7c89;--border:#e3ddd2;--brand:#134e4a;--brand-hover:#0f3f3c;--brand-soft:#e6f3f1;--accent:#b45309;--accent-soft:#fef3c7;--warn-bg:#fff5f5;--warn-ink:#991b1b;--radius:14px;--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6}
+.container{max-width:960px;margin:0 auto;padding:16px 14px 48px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+nav a{padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--brand);text-decoration:none;font-size:.9rem;font-weight:600}
+nav a[aria-current]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hero{background:linear-gradient(135deg,#134e4a,#1b655f);color:#fff;border-radius:20px;padding:24px 20px;margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.35rem,4.5vw,1.9rem);line-height:1.3}
+.hero p{margin:0;color:rgba(255,255,255,.88);font-size:.92rem;max-width:660px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);margin:0 6px 10px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.card h2{margin:0 0 14px;font-size:1.1rem;color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{display:block;font-size:.88rem;font-weight:600;color:var(--ink2);margin-bottom:5px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:1rem;font-family:inherit;background:var(--surface-subtle)}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+button{margin-top:16px;width:100%;padding:13px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit}
+button:hover{background:var(--brand-hover)}
+.total{background:var(--brand-soft);border:1px solid #99d0c8;border-radius:var(--radius);padding:18px;text-align:center;margin-bottom:14px}
+.total .amt{font-size:2rem;font-weight:800;color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:.88rem;margin-top:12px}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:12px 14px;font-size:.9rem;display:none;margin-top:12px}
+.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cta a{display:block;padding:16px;border-radius:var(--radius);text-decoration:none;border:1px solid var(--border);background:var(--surface-subtle);color:var(--ink)}
+.cta a strong{color:var(--brand);display:block;margin-bottom:4px}
+.cta a span{font-size:.88rem;color:var(--ink2)}
+footer{font-size:.83rem;color:var(--muted)}
+footer a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+<a href="./index.html">加班費與特休試算器</a>
+<a href="./severance.html" aria-current="page">離職／資遣費結清</a>
+<a href="./privacy.html">隱私權政策</a>
+</nav>
+
+<header class="hero">
+<span class="badge">2026 年版</span><span class="badge">純本機運算・不上傳</span><span class="badge">免費</span>
+<h1>2026 離職／資遣費與特休結清試算器</h1>
+<p>依勞工退休金條例第 12 條（新制資遣費）、勞動基準法第 16 條（預告期間與謀職假）、第 17 條（舊制資遣費）、第 38 條（未休特休折現），一次算清離職結算總額。</p>
+</header>
+
+<section class="card">
+<h2>輸入資料</h2>
+<div class="grid">
+<div><label for="start">到職日</label><input type="date" id="start" value="2022-04-01"></div>
+<div><label for="end">離職日（勞動契約終止日）</label><input type="date" id="end" value="2026-12-31"><div class="hint">年資以到職日至離職日計算</div></div>
+<div><label for="kind">離職類型</label><select id="kind"><option value="layoff">被資遣（雇主依勞基法第 11 條等終止）</option><option value="resign">自請離職（勞基法第 15 條）</option></select></div>
+<div><label for="system">資遣費制度</label><select id="system"><option value="new">勞退新制（勞退條例第 12 條）</option><option value="old">勞退舊制（勞基法第 17 條）</option></select><div class="hint">2005/7/1 後初次就業或改選新制者多為新制；新舊年資併存者請分段試算後加總</div></div>
+<div><label for="avg">平均工資（月）</label><input type="number" id="avg" value="45000" min="0" step="100"><div class="hint">事由發生當日前 6 個月工資總額 ÷ 6（勞基法第 2 條）</div></div>
+<div><label for="lastMonth">最近一個月正常工資</label><input type="number" id="lastMonth" value="45000" min="0" step="100"><div class="hint">未休特休折現基準（÷30 為一日工資）</div></div>
+<div><label for="noticeGiven">雇主實際預告天數</label><input type="number" id="noticeGiven" value="30" min="0" step="1"><div class="hint">不足法定預告期間部分折發工資</div></div>
+<div><label for="unusedLeave">未休特休天數</label><input type="number" id="unusedLeave" value="5" min="0" step="0.5"></div>
+</div>
+<button id="calc" type="button">開始試算</button>
+<div class="warn" id="warn"></div>
+</section>
+
+<section class="card" id="result" aria-live="polite">
+<h2>試算結果</h2>
+<div class="total"><div>離職結清總額（試算）</div><div class="amt" id="totalAmt">—</div><div class="hint" id="serviceText"></div></div>
+<table>
+<thead><tr><th>項目</th><th>計算說明</th><th class="num">金額</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="note" id="extraNote"></div>
+</section>
+
+<section class="card">
+<h2>想把加班費、特休也一次核對清楚？</h2>
+<div class="cta">
+<a href="https://portaly.cc/shiuonyan/product/1XLzYkMCAuDxzSZ0vblm" target="_blank" rel="noopener"><strong>免費領取 0 元試讀版</strong><span>《2026 勞基法自保＋加班費核對懶人手冊》試讀版，先看再決定。</span></a>
+<a href="https://portaly.cc/shiuonyan/product/0lSekOqDolJXsHbBQl1k" target="_blank" rel="noopener"><strong>完整版手冊 NT$199</strong><span>加班費、特休、薪資對帳完整公式與範例，手機即可閱讀。</span></a>
+</div>
+</section>
+
+<footer>
+<p><strong>免責聲明：</strong>本工具為民間試算輔助，非政府機構網站，結果僅供參考，不構成法律意見。平均工資認定、年資中斷、留職停薪、新舊制年資分段、大量解僱等情形均可能影響實際金額；如有爭議，請洽勞動部 1955 勞工諮詢申訴專線或各縣市勞工局。本頁所有計算均在您的裝置本機執行，不蒐集、不上傳任何薪資或個人資料。</p>
+<p>官方來源：<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030020&flno=12" target="_blank" rel="noopener">勞工退休金條例第 12 條</a>、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=16" target="_blank" rel="noopener">勞動基準法第 16 條</a>、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=17" target="_blank" rel="noopener">第 17 條</a>、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=38" target="_blank" rel="noopener">第 38 條</a>（全國法規資料庫）、<a href="https://www.mol.gov.tw/1607/28162/28296/81778/81793/81935/" target="_blank" rel="noopener">勞動部資遣費給付標準</a>。</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* 純函式計算核心（供自動化測試抽取驗證） */
+var Calc = (function () {
+  // 年資分解：以週年／月週年為界，回傳 {years, months, days}
+  function serviceYMD(startISO, endISO) {
+    var s = new Date(startISO + "T00:00:00"), e = new Date(endISO + "T00:00:00");
+    if (isNaN(s) || isNaN(e) || e < s) return null;
+    var y = e.getFullYear() - s.getFullYear();
+    var anchor = new Date(s.getFullYear() + y, s.getMonth(), s.getDate());
+    if (anchor > e) { y--; anchor = new Date(s.getFullYear() + y, s.getMonth(), s.getDate()); }
+    var m = (e.getFullYear() - anchor.getFullYear()) * 12 + (e.getMonth() - anchor.getMonth());
+    var anchor2 = new Date(anchor.getFullYear(), anchor.getMonth() + m, anchor.getDate());
+    if (anchor2 > e) { m--; anchor2 = new Date(anchor.getFullYear(), anchor.getMonth() + m, anchor.getDate()); }
+    var d = Math.round((e - anchor2) / 86400000);
+    return { years: y, months: m, days: d };
+  }
+  function totalMonths(ymd) { return ymd.years * 12 + ymd.months + ymd.days / 30; }
+  // 新制資遣費基數（勞退條例第 12 條）：每滿 1 年 0.5 個月，未滿按比例，上限 6 個月
+  function newSeveranceBase(ymd) {
+    var base = 0.5 * (ymd.years + (ymd.months + ymd.days / 30) / 12);
+    return Math.min(6, base);
+  }
+  // 舊制資遣費基數（勞基法第 17 條）：每滿 1 年 1 個月，剩餘月數按比例，未滿 1 個月以 1 個月計，無上限
+  function oldSeveranceBase(ymd) {
+    var rem = ymd.months + ymd.days / 30;
+    if (rem > 0 && rem < 1) rem = 1;
+    return ymd.years + rem / 12;
+  }
+  function severance(avgWage, ymd, system) {
+    var base = system === "old" ? oldSeveranceBase(ymd) : newSeveranceBase(ymd);
+    return { base: base, amount: avgWage * base };
+  }
+  // 法定預告期間（勞基法第 16 條）；未滿 3 個月法無規定回傳 0
+  function noticeDays(ymd) {
+    var tm = totalMonths(ymd);
+    if (tm < 3) return 0;
+    if (tm < 12) return 10;
+    if (tm < 36) return 20;
+    return 30;
+  }
+  // 預告不足折發工資：一日工資 = 平均工資 / 30（試算基準）
+  function noticeShortfallPay(avgWage, ymd, givenDays) {
+    var required = noticeDays(ymd);
+    var shortfall = Math.max(0, required - Math.max(0, givenDays || 0));
+    return { required: required, shortfall: shortfall, amount: avgWage / 30 * shortfall };
+  }
+  // 特休天數（勞基法第 38 條）：依年資級距
+  function annualLeaveDays(yearsFloat) {
+    if (yearsFloat < 0.5) return 0;
+    if (yearsFloat < 1) return 3;
+    if (yearsFloat < 2) return 7;
+    if (yearsFloat < 3) return 10;
+    if (yearsFloat < 5) return 14;
+    if (yearsFloat < 10) return 15;
+    return Math.min(30, 15 + (Math.floor(yearsFloat) - 9));
+  }
+  // 未休特休折現：最近一個月正常工資 / 30 × 未休日數
+  function leaveCashout(lastMonthWage, unusedDays) {
+    return lastMonthWage / 30 * Math.max(0, unusedDays || 0);
+  }
+  function settle(input) {
+    var ymd = serviceYMD(input.start, input.end);
+    if (!ymd) return null;
+    var isLayoff = input.kind !== "resign";
+    var sev = isLayoff ? severance(input.avgWage, ymd, input.system) : { base: 0, amount: 0 };
+    var notice = isLayoff ? noticeShortfallPay(input.avgWage, ymd, input.noticeGiven)
+                           : { required: 0, shortfall: 0, amount: 0 };
+    var leave = leaveCashout(input.lastMonthWage, input.unusedLeave);
+    return {
+      ymd: ymd, severanceBase: sev.base, severance: sev.amount,
+      noticeRequired: notice.required, noticeShortfall: notice.shortfall, noticePay: notice.amount,
+      leaveCashout: leave, total: sev.amount + notice.amount + leave,
+      annualLeaveDays: annualLeaveDays(totalMonths(ymd) / 12)
+    };
+  }
+  return { serviceYMD: serviceYMD, totalMonths: totalMonths, newSeveranceBase: newSeveranceBase,
+           oldSeveranceBase: oldSeveranceBase, severance: severance, noticeDays: noticeDays,
+           noticeShortfallPay: noticeShortfallPay, annualLeaveDays: annualLeaveDays,
+           leaveCashout: leaveCashout, settle: settle };
+})();
+if (typeof globalThis !== "undefined") globalThis.Calc = Calc;
+
+/* UI */
+(function () {
+  if (typeof document === "undefined") return;
+  var fmt = function (n) { return "NT$ " + Math.round(n).toLocaleString("zh-TW"); };
+  function run() {
+    var warn = document.getElementById("warn"); warn.style.display = "none";
+    var input = {
+      start: document.getElementById("start").value,
+      end: document.getElementById("end").value,
+      kind: document.getElementById("kind").value,
+      system: document.getElementById("system").value,
+      avgWage: parseFloat(document.getElementById("avg").value) || 0,
+      lastMonthWage: parseFloat(document.getElementById("lastMonth").value) || 0,
+      noticeGiven: parseFloat(document.getElementById("noticeGiven").value) || 0,
+      unusedLeave: parseFloat(document.getElementById("unusedLeave").value) || 0
+    };
+    var r = Calc.settle(input);
+    var invalid = !r || (input.kind === "resign" ? input.lastMonthWage <= 0 : input.avgWage <= 0);
+    if (invalid) {
+      warn.textContent = input.kind === "resign"
+        ? "請確認到職日、離職日（離職日不得早於到職日）與最近一個月正常工資已正確填寫。"
+        : "請確認到職日、離職日（離職日不得早於到職日）與平均工資已正確填寫。";
+      warn.style.display = "block"; return;
+    }
+    var ymd = r.ymd;
+    document.getElementById("serviceText").textContent =
+      "年資 " + ymd.years + " 年 " + ymd.months + " 個月 " + ymd.days + " 天；目前年資級距特休 " + r.annualLeaveDays + " 日／年";
+    document.getElementById("totalAmt").textContent = fmt(r.total);
+    var rows = [];
+    if (input.kind === "resign") {
+      rows.push(["資遣費", "自請離職依勞基法第 18 條不得請求資遣費", 0]);
+      rows.push(["預告期間工資", "自請離職不得請求預告期間工資", 0]);
+    } else {
+      rows.push(["資遣費（" + (input.system === "old" ? "舊制" : "新制") + "）",
+        "基數 " + r.severanceBase.toFixed(4) + " 個月 × 平均工資 " + fmt(input.avgWage) + "；應於契約終止後 30 日內發給", r.severance]);
+      rows.push(["預告期間工資（不足部分）",
+        "法定預告 " + r.noticeRequired + " 日，實際預告 " + input.noticeGiven + " 日，不足 " + r.noticeShortfall + " 日 × 一日工資 " + fmt(input.avgWage / 30), r.noticePay]);
+    }
+    rows.push(["未休特休折現", "未休 " + input.unusedLeave + " 日 × 一日工資 " + fmt(input.lastMonthWage / 30) + "（最近一個月正常工資 ÷ 30）", r.leaveCashout]);
+    document.getElementById("rows").innerHTML = rows.map(function (row) {
+      return "<tr><td>" + row[0] + "</td><td>" + row[1] + "</td><td class='num'>" + fmt(row[2]) + "</td></tr>";
+    }).join("");
+    document.getElementById("extraNote").textContent = input.kind === "resign"
+      ? "提醒：自請離職仍應結清未休特休工資；預告義務依勞基法第 15 條準用第 16 條期間，請提前向雇主預告。"
+      : "提醒：預告期間內每週得請謀職假最多 2 日、工資照給（勞基法第 16 條第 2 項）；資遣費應於終止勞動契約後 30 日內發給，逾期未給可向勞工局申訴。";
+  }
+  document.getElementById("calc").addEventListener("click", run);
+  run();
+})();
+</script>
+</body>
+</html>
