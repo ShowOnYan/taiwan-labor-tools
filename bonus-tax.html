@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年終獎金扣稅試算｜5% 預扣起扣點 90,501、二代健保補充保費 2.11% - 台灣勞工試算工具</title>
+<meta name="description" content="免費 2026 年終獎金實領試算：單次給付達 90,501 元起扣點預扣 5% 所得稅；全年累計獎金超過當月健保投保金額 4 倍部分扣 2.11% 二代健保補充保費（單次費基上限 1,000 萬元）。輸入本次獎金、投保金額與今年此前累計獎金，即時展開公式明細，純前端離線運算、不上傳資料。">
+<meta name="keywords" content="2026年終獎金扣稅,年終獎金試算,獎金預扣5%,起扣點90501,二代健保補充保費,獎金超過投保金額4倍,年終實領">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://showonyan.github.io/taiwan-labor-tools/bonus-tax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="台灣勞工試算工具">
+<meta property="og:title" content="2026 年終獎金扣稅試算｜5% 預扣、二代健保補充保費 2.11%">
+<meta property="og:description" content="單次達 90,501 元預扣 5%；累計超過投保金額 4 倍部分扣 2.11% 補充保費。離線試算年終實領與公式明細。">
+<meta property="og:url" content="https://showonyan.github.io/taiwan-labor-tools/bonus-tax.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 年終獎金扣稅試算｜5% 預扣、二代健保補充保費 2.11%">
+<meta name="twitter:description" content="單次達 90,501 元預扣 5%；累計超過投保金額 4 倍部分扣 2.11% 補充保費。離線試算年終實領與公式明細。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 年終獎金扣繳稅額與二代健保補充保費試算器","url":"https://showonyan.github.io/taiwan-labor-tools/bonus-tax.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"zh-Hant-TW","description":"2026 年終獎金實領試算：單次給付達 90,501 元預扣 5% 所得稅，全年累計獎金超過當月投保金額 4 倍部分扣 2.11% 二代健保補充保費，純前端離線運算。","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026 年終獎金超過多少要扣 5% 稅？","acceptedAnswer":{"@type":"Answer","text":"年終獎金屬非每月給付之薪資，依薪資所得扣繳辦法第 6、7 條，單次給付金額達 2026 年度（115 年度）起扣點 90,501 元者，按給付總額扣取 5%；未達 90,501 元免予扣繳。預扣稅款為預繳，隔年 5 月結算申報時多退少補。"}},{"@type":"Question","name":"年終獎金二代健保補充保費怎麼算？","acceptedAnswer":{"@type":"Answer","text":"依全民健康保險法第 31 條，全年累計獎金超過給付當月投保金額 4 倍的部分，按 2.11% 扣取補充保費。費基為當次獎金與累計超過 4 倍金額兩者取較小值，單次費基上限 1,000 萬元。例如投保金額 45,800 元、累計獎金 300,000 元，超過 183,200 元的部分 116,800 元乘以 2.11%，補充保費約 2,464 元。"}},{"@type":"Question","name":"獎金拆成多次發放可以避開扣稅與補充保費嗎？","acceptedAnswer":{"@type":"Answer","text":"所得稅預扣看單次給付金額，拆分可能使單次未達起扣點而免預扣，但全年仍須併入綜合所得結算；二代健保補充保費看全年累計獎金，累計超過投保金額 4 倍後，後續每次給付仍會就超過部分扣取，拆分無法避開累計計算。"}},{"@type":"Question","name":"這個試算器會上傳我的獎金資料嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。本工具為純前端單檔離線運算，所有試算都在你的裝置瀏覽器內完成，不收集、儲存或回傳任何輸入資料。"}}]}</script>
+<style>
+:root{--bg:#f6f4ef;--surface:#fff;--surface-subtle:#faf8f4;--surface-muted:#f1ede5;--ink:#1c242b;--ink-secondary:#4c5a67;--ink-muted:#6e7c89;--border:#e3ddd2;--border-strong:#cfc6b6;--brand:#134e4a;--brand-hover:#0f3f3c;--brand-soft:#e6f3f1;--brand-border:#99d0c8;--accent:#b45309;--accent-soft:#fef3c7;--warn-bg:#fff5f5;--warn-border:#f5b5b5;--warn-ink:#991b1b;--shadow-sm:0 1px 2px rgba(28,36,43,.05);--shadow-md:0 6px 20px rgba(28,36,43,.06);--radius-md:14px;--radius-lg:20px;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
+.container{width:100%;max-width:960px;margin:0 auto;padding:16px 14px 48px}
+.hero{background:linear-gradient(135deg,#134e4a 0%,#1b655f 100%);color:#fff;border-radius:var(--radius-lg);padding:24px 20px;margin-bottom:18px;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-36px;top:-36px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{display:inline-flex;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#f0fdfa}
+.hero h1{margin:0 0 8px;font-size:clamp(1.38rem,4.5vw,1.9rem);line-height:1.3}
+.hero p{margin:0;font-size:.92rem;color:rgba(255,255,255,.88);max-width:680px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px 16px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.card-title{margin:0 0 2px;font-size:1.08rem;font-weight:700}
+.card-subtitle{margin:0 0 14px;font-size:.84rem;color:var(--ink-muted)}
+.law-tag{font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand-border);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.field{margin-bottom:14px}.field-label-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+label{font-size:.9rem;font-weight:600}.field-hint{font-size:.78rem;color:var(--ink-muted)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-prefix{position:absolute;left:13px;font-size:.9rem;font-weight:600;color:var(--ink-muted);pointer-events:none}
+input[type="number"]{width:100%;min-height:46px;padding:10px 14px 10px 48px;font-family:inherit;font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--surface-subtle);border:1.5px solid var(--border-strong);border-radius:10px;outline:none}
+input[type="number"]:focus{background:var(--surface);border-color:var(--brand);box-shadow:0 0 0 3px rgba(19,78,74,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{appearance:none;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink-secondary);font-family:inherit;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.summary-card{background:#1c242b;color:#fff;border:none}
+.summary-label{font-size:.86rem;color:rgba(255,255,255,.76)}
+.summary-total{font-size:clamp(1.7rem,5vw,2.2rem);font-weight:800;color:#5eead4;font-variant-numeric:tabular-nums;line-height:1.2}
+.summary-subgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.summary-item{background:rgba(255,255,255,.08);border-radius:10px;padding:9px 11px}
+.summary-item-label{font-size:.76rem;color:rgba(255,255,255,.72)}
+.summary-item-val{font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+.grid .card{margin-bottom:0}
+.result-box{margin-top:6px;padding:13px 14px;border-radius:12px;background:var(--brand-soft);border:1px solid var(--brand-border);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.result-label{font-size:.86rem;font-weight:600;color:var(--brand)}
+.result-amount{font-size:1.38rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
+.breakdown{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+.breakdown-title{font-size:.78rem;font-weight:700;color:var(--ink-muted);letter-spacing:.04em;margin-bottom:6px}
+.breakdown-row{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;padding:6px 8px;background:var(--surface-subtle);border-radius:8px;margin-bottom:6px}
+.breakdown-desc{color:var(--ink-secondary)}.breakdown-math{display:block;font-size:.75rem;font-family:var(--font-mono);color:var(--ink-muted);word-break:break-all}
+.breakdown-val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.alert{padding:12px 14px;border-radius:10px;font-size:.86rem;margin-top:12px;background:var(--accent-soft);border:1px solid #f6d38b;color:#78350f}
+.alert[hidden]{display:none}
+.cta-card{background:linear-gradient(135deg,#fffdf8 0%,#f3efe6 100%);border:1.5px solid #dccfb8;border-radius:var(--radius-lg);padding:22px 18px;margin:20px 0 18px;box-shadow:var(--shadow-sm)}
+.cta-eyebrow{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.cta-card h2{margin:0 0 6px;font-size:1.18rem}.cta-card p{margin:0 0 16px;font-size:.9rem;color:var(--ink-secondary)}
+.cta-actions{display:grid;grid-template-columns:1fr;gap:10px}
+.btn-cta{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;font-weight:700;font-size:.95rem;padding:13px 18px;border-radius:12px;text-align:center}
+.btn-cta-secondary{background:var(--surface);color:var(--brand);border:1.5px solid var(--brand)}
+.btn-cta-primary{background:var(--brand);color:#fff;border:1.5px solid var(--brand)}
+.btn-cta-primary:hover{background:var(--brand-hover)}
+.disclaimer{background:var(--surface-muted);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;font-size:.82rem;color:var(--ink-secondary)}
+.disclaimer h3{margin:0 0 8px;font-size:.9rem;color:var(--ink)}
+.disclaimer ul{margin:0;padding-left:18px}.disclaimer li{margin-bottom:4px}
+.footer-meta{text-align:center;font-size:.76rem;color:var(--ink-muted);margin-top:14px}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.nav a{padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--brand);text-decoration:none;font-size:.9rem;font-weight:600}
+.nav a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.sources{font-size:.84rem}.sources li{margin-bottom:6px;word-break:break-all}
+@media(min-width:720px){.container{padding:28px 24px 64px}.hero{padding:30px}.card{padding:22px}.summary-subgrid{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,1fr);align-items:start}.cta-actions{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="container">
+<nav class="nav" aria-label="工具導覽">
+<a href="./index.html">加班費與特休試算器</a>
+<a href="./severance.html">離職／資遣費結清</a>
+<a href="./bonus-tax.html" aria-current="page">年終獎金扣稅試算</a>
+<a href="./net-salary.html">勞健保級距與實領薪資</a>
+<a href="./privacy.html">隱私權政策</a>
+</nav>
+<header class="hero">
+<div class="hero-badges"><span class="badge">2026（115 年度）適用</span><span class="badge">起扣點 NT$ 90,501・預扣 5%</span><span class="badge">補充保費 2.11%</span><span class="badge">單檔離線・零資料回傳</span></div>
+<h1>2026 年終獎金扣繳稅額與二代健保補充保費試算器</h1>
+<p>年終獎金實領最多被扣兩筆：單次給付達起扣點先預扣 5% 所得稅；全年累計獎金超過當月投保金額 4 倍的部分，再扣 2.11% 二代健保補充保費。輸入三個數字，即時看實領與逐項公式。</p>
+</header>
+
+<section class="card" aria-labelledby="input-heading">
+<h2 class="card-title" id="input-heading">輸入獎金資料</h2>
+<p class="card-subtitle">適用情境：由所屬投保單位（自己公司）給付的年終、三節、績效等獎金；非居住者、兼職薪資不適用本頁。</p>
+<div class="field">
+<div class="field-label-row"><label for="bonus">本次獎金金額（單次給付）</label><span class="field-hint">所得稅看「這一次」發多少</span></div>
+<div class="input-wrap"><span class="input-prefix">NT$</span><input type="number" id="bonus" inputmode="numeric" min="0" step="1000" value="150000"></div>
+<div class="chips" data-target="bonus">
+<button type="button" class="chip" data-val="60000">6 萬</button>
+<button type="button" class="chip" data-val="90500">90,500（起扣點下）</button>
+<button type="button" class="chip" data-val="90501">90,501（起扣點）</button>
+<button type="button" class="chip" data-val="150000">15 萬</button>
+<button type="button" class="chip" data-val="300000">30 萬</button>
+</div>
+</div>
+<div class="field">
+<div class="field-label-row"><label for="insured">給付當月健保投保金額</label><span class="field-hint">薪資對應的健保投保級距，非實領月薪</span></div>
+<div class="input-wrap"><span class="input-prefix">NT$</span><input type="number" id="insured" inputmode="numeric" min="0" step="100" value="45800"></div>
+<div class="chips" data-target="insured">
+<button type="button" class="chip" data-val="29500">29,500</button>
+<button type="button" class="chip" data-val="36300">36,300</button>
+<button type="button" class="chip" data-val="40100">40,100</button>
+<button type="button" class="chip" data-val="45800">45,800</button>
+<button type="button" class="chip" data-val="53000">53,000</button>
+</div>
+</div>
+<div class="field">
+<div class="field-label-row"><label for="prior">本年度此前已領獎金累計</label><span class="field-hint">今年 1/1 起、本次之前同公司已發獎金總額；沒有填 0</span></div>
+<div class="input-wrap"><span class="input-prefix">NT$</span><input type="number" id="prior" inputmode="numeric" min="0" step="1000" value="0"></div>
+<div class="chips" data-target="prior">
+<button type="button" class="chip" data-val="0">0</button>
+<button type="button" class="chip" data-val="50000">5 萬</button>
+<button type="button" class="chip" data-val="100000">10 萬</button>
+<button type="button" class="chip" data-val="200000">20 萬</button>
+</div>
+</div>
+<div class="alert" id="insured-alert" hidden>投保金額為 0 時，4 倍門檻為 0，補充保費將以本次獎金為費基試算；請填入實際健保投保金額以取得正確結果。</div>
+</section>
+
+<section class="card summary-card" aria-labelledby="summary-heading">
+<div class="summary-label" id="summary-heading">本次獎金預估實領（獎金 − 預扣稅額 − 補充保費）</div>
+<div class="summary-total" id="net">NT$ 0</div>
+<div class="summary-subgrid">
+<div class="summary-item"><div class="summary-item-label">本次獎金</div><div class="summary-item-val" id="sum-bonus">NT$ 0</div></div>
+<div class="summary-item"><div class="summary-item-label">預扣所得稅 5%</div><div class="summary-item-val" id="sum-tax">NT$ 0</div></div>
+<div class="summary-item"><div class="summary-item-label">二代健保補充保費</div><div class="summary-item-val" id="sum-nhi">NT$ 0</div></div>
+<div class="summary-item"><div class="summary-item-label">合計扣款</div><div class="summary-item-val" id="sum-deduct">NT$ 0</div></div>
+</div>
+</section>
+
+<div class="grid">
+<section class="card" aria-labelledby="tax-heading">
+<h2 class="card-title" id="tax-heading">① 所得稅預扣 <span class="law-tag">薪資所得扣繳辦法第 6、7 條</span></h2>
+<p class="card-subtitle">非每月給付之薪資：單次達起扣點，整筆按 5% 扣取（不是只扣超過部分）</p>
+<div class="result-box"><span class="result-label">預扣稅額</span><span class="result-amount" id="tax-result">NT$ 0</span></div>
+<div class="breakdown"><div class="breakdown-title">公式明細</div><div id="tax-breakdown"></div></div>
+</section>
+
+<section class="card" aria-labelledby="nhi-heading">
+<h2 class="card-title" id="nhi-heading">② 二代健保補充保費 <span class="law-tag">全民健康保險法第 31 條</span></h2>
+<p class="card-subtitle">全年累計超過當月投保金額 4 倍的部分 × 2.11%，無 2 萬元下限</p>
+<div class="result-box"><span class="result-label">補充保費</span><span class="result-amount" id="nhi-result">NT$ 0</span></div>
+<div class="breakdown"><div class="breakdown-title">公式明細</div><div id="nhi-breakdown"></div></div>
+</section>
+</div>
+
+<section class="card" aria-labelledby="faq-heading">
+<h2 class="card-title" id="faq-heading">常見問題：年終扣稅 5%、補充保費 4 倍門檻</h2>
+<details><summary>2026 年終獎金超過多少要扣 5% 稅？</summary>
+<p>年終獎金屬「非每月給付之薪資」，依薪資所得扣繳辦法第 6、7 條，單次給付金額達 2026 年度（115 年度）起扣點 90,501 元者，按給付總額扣取 5%；未達 90,501 元免予扣繳（但仍須列單申報）。例如領 90,500 元不預扣、實領 90,500 元；領 90,501 元預扣 4,525 元、實領 85,976 元（未計補充保費）。這筆是預繳，隔年 5 月結算申報多退少補，未被預扣也不代表免稅。</p></details>
+<details><summary>二代健保補充保費怎麼算？4 倍門檻是什麼？</summary>
+<p>依全民健康保險法第 31 條第 1 項第 1 款，所屬投保單位給付全年累計逾當月投保金額 4 倍部分的獎金，按 2.11% 扣取。健保署公式：累計超過 4 倍金額 ＝ 給付時當年度累計獎金 − 給付當月投保金額 × 4；費基 ＝ min（當次獎金，累計超過 4 倍金額），單次費基上限 1,000 萬元；補充保費 ＝ 費基 × 2.11%（四捨五入至元）。取較小值是為了避免重複扣到先前已扣過的部分。</p></details>
+<details><summary>獎金拆成多次發放可以避開嗎？</summary>
+<p>所得稅預扣看單次金額，拆分可能使單次未達起扣點而免預扣，但全年仍併入綜合所得結算；補充保費看全年累計，累計超過 4 倍後後續每次給付仍就超過部分扣取，拆分無法避開累計計算。</p></details>
+<details><summary>投保金額要填月薪嗎？</summary>
+<p>不是實領月薪，而是健保投保金額（投保薪資級距），通常可在薪資單或健保投保資料查到。投保金額越高，4 倍門檻越高、補充保費越少。</p></details>
+</section>
+
+<section class="card sources" aria-labelledby="sources-heading">
+<h2 class="card-title" id="sources-heading">官方來源（2026-12-16 查證）</h2>
+<ul>
+<li>財政部稅務入口網「給付獎金、補助費等非每月給付薪資應如何辦理扣繳？」：非每月給付薪資按給付額扣取 5%，115 年度起扣標準 90,501 元，未達免予扣繳。<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/n3x6znM" target="_blank" rel="noopener noreferrer">etax.nat.gov.tw</a></li>
+<li>全國法規資料庫「薪資所得扣繳辦法」第 6、7 條。<a href="https://law.moj.gov.tw/lawclass/LawSingle.aspx?pcode=G0340013&amp;flno=6" target="_blank" rel="noopener noreferrer">law.moj.gov.tw</a></li>
+<li>全國法規資料庫「全民健康保險扣取及繳納補充保險費辦法」：獎金定義、逾 4 倍部分全數計收、單次給付逾 1,000 萬元部分免扣。<a href="https://law.moj.gov.tw/lawclass/LawAll.aspx?pcode=L0060027" target="_blank" rel="noopener noreferrer">law.moj.gov.tw</a></li>
+<li>衛生福利部中央健康保險署投保單位補充保險費說明（115.1 版）：獎金費基 ＝ min（當次給付，累計超過 4 倍金額）× 2.11%。<a href="https://www.nhi.gov.tw/ch/dl-81752-e3cdb3c0c28041fb8d209e0e66351081-1.pdf" target="_blank" rel="noopener noreferrer">nhi.gov.tw（PDF）</a></li>
+</ul>
+</section>
+
+<section class="cta-card" aria-labelledby="cta-heading">
+<span class="cta-eyebrow">延伸實戰指南</span>
+<h2 id="cta-heading">算完年終實領，想進一步搞懂薪資與勞資權益？</h2>
+<p>《2026 勞基法自保＋加班費核對懶人手冊》系統化拆解薪資結構、加班爭議自保與實務範例。可先免費領取 0 元試讀版，或以首發價 NT$199（原價 NT$249）入手完整版。</p>
+<div class="cta-actions">
+<a class="btn-cta btn-cta-secondary" href="https://portaly.cc/shiuonyan/product/1XLzYkMCAuDxzSZ0vblm" target="_blank" rel="noopener noreferrer">免費領取｜0 元試讀版</a>
+<a class="btn-cta btn-cta-primary" href="https://portaly.cc/shiuonyan/product/0lSekOqDolJXsHbBQl1k" target="_blank" rel="noopener noreferrer">立即取得｜完整版 NT$199</a>
+</div>
+</section>
+
+<footer class="disclaimer" aria-labelledby="disclaimer-heading">
+<h3 id="disclaimer-heading">免責聲明與使用說明</h3>
+<ul>
+<li><strong>僅供試算參考，非稅務或法律意見：</strong>本工具依 2026 年度（115 年度）起扣點 90,501 元、預扣率 5%、補充保費率 2.11% 設計，適用中華民國境內居住者由所屬投保單位給付之獎金；非居住者、兼職薪資、已列入投保金額計算之給予等情形不適用。</li>
+<li><strong>預扣不等於最終稅額：</strong>5% 預扣為預繳稅款，隔年 5 月綜合所得稅結算申報時多退少補；補充保費扣取後原則不退還。起扣點與費率可能隨年度公告調整，跨年度發放請以給付年度財政部與健保署公告為準。</li>
+<li><strong>進位說明：</strong>預扣稅額與補充保費均四捨五入至整數新台幣元，實際扣款進位依扣繳／扣費義務人作業為準。</li>
+<li><strong>隱私與離線保證：</strong>純前端單檔離線執行，不收集、儲存或回傳任何輸入資料。如有疑問請洽財政部稅務入口網、所在地國稅局或健保署 0800-030-598。</li>
+</ul>
+<div class="footer-meta">2026 年終獎金扣稅與補充保費試算器｜<a href="privacy.html">隱私權政策 Privacy Policy</a></div>
+</footer>
+</main>
+<script>
+(function (root) {
+  'use strict';
+  var CONSTANTS = Object.freeze({
+    YEAR: 2026,
+    WITHHOLD_THRESHOLD: 90501,
+    WITHHOLD_RATE: 0.05,
+    NHI_RATE: 0.0211,
+    NHI_MULTIPLIER: 4,
+    NHI_BASE_CAP: 10000000
+  });
+  function sanitize(value) {
+    var n = Number(value);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+  function roundTWD(value) {
+    var n = Number(value);
+    return Number.isFinite(n) ? Math.round(n) : 0;
+  }
+  function compute(input) {
+    var cfg = input || {};
+    var bonus = sanitize(cfg.bonus);
+    var insured = sanitize(cfg.insured);
+    var prior = sanitize(cfg.prior);
+    var taxApplies = bonus >= CONSTANTS.WITHHOLD_THRESHOLD;
+    var tax = taxApplies ? roundTWD(bonus * CONSTANTS.WITHHOLD_RATE) : 0;
+    var threshold4x = insured * CONSTANTS.NHI_MULTIPLIER;
+    var cumulative = prior + bonus;
+    var excess = cumulative - threshold4x;
+    var baseRaw = excess > 0 ? Math.min(bonus, excess) : 0;
+    var base = Math.min(baseRaw, CONSTANTS.NHI_BASE_CAP);
+    var capped = baseRaw > CONSTANTS.NHI_BASE_CAP;
+    var nhi = roundTWD(base * CONSTANTS.NHI_RATE);
+    return {
+      bonus: bonus, insured: insured, prior: prior,
+      taxApplies: taxApplies, tax: tax,
+      threshold: CONSTANTS.WITHHOLD_THRESHOLD,
+      threshold4x: threshold4x, cumulative: cumulative,
+      excess: excess, baseRaw: baseRaw, base: base, capped: capped,
+      nhi: nhi, deduct: tax + nhi, net: bonus - tax - nhi
+    };
+  }
+  root.Calc = { CONSTANTS: CONSTANTS, compute: compute, roundTWD: roundTWD };
+
+  if (typeof document === 'undefined') return;
+  function fmt(n) { return 'NT$ ' + Math.round(n).toLocaleString('en-US'); }
+  function num(n) { return Math.round(n).toLocaleString('en-US'); }
+  function row(desc, math, val) {
+    return '<div class="breakdown-row"><span class="breakdown-desc">' + desc +
+      (math ? '<span class="breakdown-math">' + math + '</span>' : '') +
+      '</span><span class="breakdown-val">' + val + '</span></div>';
+  }
+  var els = {
+    bonus: document.getElementById('bonus'),
+    insured: document.getElementById('insured'),
+    prior: document.getElementById('prior')
+  };
+  function render() {
+    var r = compute({ bonus: els.bonus.value, insured: els.insured.value, prior: els.prior.value });
+    document.getElementById('net').textContent = fmt(r.net);
+    document.getElementById('sum-bonus').textContent = fmt(r.bonus);
+    document.getElementById('sum-tax').textContent = fmt(r.tax);
+    document.getElementById('sum-nhi').textContent = fmt(r.nhi);
+    document.getElementById('sum-deduct').textContent = fmt(r.deduct);
+    document.getElementById('tax-result').textContent = fmt(r.tax);
+    document.getElementById('nhi-result').textContent = fmt(r.nhi);
+    document.getElementById('insured-alert').hidden = r.insured > 0;
+    document.getElementById('tax-breakdown').innerHTML =
+      row('2026 起扣點（115 年度）', '單次給付未達 ' + num(r.threshold) + ' 元免予扣繳', num(r.threshold) + ' 元') +
+      row(r.taxApplies ? '本次達起扣點，整筆預扣 5%' : '本次未達起扣點，免予扣繳',
+          r.taxApplies ? num(r.bonus) + ' × 5% = ' + num(r.tax) : num(r.bonus) + ' < ' + num(r.threshold),
+          fmt(r.tax)) +
+      row('性質', '預繳稅款，隔年 5 月結算多退少補', '—');
+    var nhiRows =
+      row('4 倍門檻', num(r.insured) + ' × 4 = ' + num(r.threshold4x), num(r.threshold4x) + ' 元') +
+      row('全年累計獎金', '此前 ' + num(r.prior) + ' + 本次 ' + num(r.bonus) + ' = ' + num(r.cumulative), num(r.cumulative) + ' 元') +
+      row('累計超過 4 倍金額', r.excess > 0 ? num(r.cumulative) + ' − ' + num(r.threshold4x) + ' = ' + num(r.excess) : num(r.cumulative) + ' 未超過 ' + num(r.threshold4x), num(Math.max(r.excess, 0)) + ' 元') +
+      row('費基（取較小值）', 'min(本次 ' + num(r.bonus) + ', 超過部分 ' + num(Math.max(r.excess, 0)) + ')' + (r.capped ? '，再以單次上限 10,000,000 計' : ''), num(r.base) + ' 元') +
+      row('補充保費', num(r.base) + ' × 2.11% = ' + num(r.nhi), fmt(r.nhi));
+    if (r.excess <= 0) {
+      nhiRows += row('尚未超過門檻', '距離 4 倍門檻還差 ' + num(r.threshold4x - r.cumulative) + ' 元', '免扣');
+    }
+    document.getElementById('nhi-breakdown').innerHTML = nhiRows;
+  }
+  ['bonus', 'insured', 'prior'].forEach(function (id) {
+    els[id].addEventListener('input', render);
+  });
+  document.querySelectorAll('.chips').forEach(function (group) {
+    group.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) return;
+      els[group.dataset.target].value = btn.dataset.val;
+      render();
+    });
+  });
+  render();
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+</body>
+</html>
