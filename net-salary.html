@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="免費 2026 勞健保級距與實領薪資試算：依 115 年勞保投保薪資分級表（29,500–45,800）、健保投保金額分級表（29,500–313,000）、勞保普通事故 11.5%＋就業保險 1% 自付 20%、健保費率 5.17% 自付 30%（眷屬最多計 3 口）與勞退雇主 6%／自提 0–6%，即時試算每月實領薪資，純前端離線運算、不上傳薪資資料。">
+<title>2026 勞健保級距與實領薪資試算｜勞保、健保、勞退自提扣多少 - 台灣勞健保試算器</title>
+<meta name="keywords" content="2026勞健保級距,實領薪資試算,勞保投保薪資分級表,健保投保金額分級表,勞退自提6%,眷屬健保費,最低工資29500">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://showonyan.github.io/taiwan-labor-tools/net-salary.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="台灣加班費與特休試算器">
+<meta property="og:title" content="2026 勞健保級距與實領薪資試算｜勞保、健保、勞退自提扣多少">
+<meta property="og:description" content="輸入月薪、健保眷屬人數與勞退自提率，即時對照 2026 勞保／健保／勞退級距，展開自付額與實領薪資公式明細。純前端離線運算、不上傳資料。">
+<meta property="og:url" content="https://showonyan.github.io/taiwan-labor-tools/net-salary.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 勞健保級距與實領薪資試算">
+<meta name="twitter:description" content="2026 勞保 11.5%＋就保 1% 自付 20%、健保 5.17% 自付 30%、勞退自提 0–6%，即時試算實領薪資。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 台灣勞健保級距與實領薪資試算器","url":"https://showonyan.github.io/taiwan-labor-tools/net-salary.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"zh-Hant-TW","description":"依 2026 年勞保、健保與勞退分級表及費率試算每月自付額與實領薪資，純前端離線運算。","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026 勞保費自己要扣多少？","acceptedAnswer":{"@type":"Answer","text":"一般受僱勞工先依月薪對照勞工保險投保薪資分級表（2026 年第 1 級 29,500 元、最高第 11 級 45,800 元），再以投保薪資乘普通事故費率 11.5% 與就業保險費率 1%，各取勞工負擔 20%、分別四捨五入後相加。例如投保薪資 36,300 元，自付 835＋73＝908 元。"}},{"@type":"Question","name":"2026 健保費與眷屬怎麼算？超過 3 位眷屬呢？","acceptedAnswer":{"@type":"Answer","text":"健保費率 5.17%，一般受僱者自付 30%。先依健保投保金額分級表（2026 年 29,500–313,000 元、共 58 級）算本人金額並四捨五入，再乘（1＋眷屬人數）；依全民健康保險法第 18 條，眷屬超過三口者以三口計算。"}},{"@type":"Question","name":"勞退雇主 6% 會從薪水扣嗎？自提 0–6% 是什麼？","acceptedAnswer":{"@type":"Answer","text":"雇主每月至少提繳月提繳工資 6% 至勞工個人退休金專戶，由雇主負擔、不從薪資扣除。勞工可自願在每月工資 6% 範圍內自提（0–6%），自提部分才會從薪資代扣，並享有不計入提繳年度薪資所得課稅的優惠。"}},{"@type":"Question","name":"2026 最低工資 29,500 元對勞健保級距有什麼影響？","acceptedAnswer":{"@type":"Answer","text":"2026 年每月最低工資調為 29,500 元，勞保與健保分級表第 1 級同步調為 29,500 元，勞保原第 2 級 28,800 元刪除、全表改為 11 級；勞退月提繳分級表第 25 級上限改為 29,500 元，較低的部分工時級距仍保留。"}},{"@type":"Question","name":"這個實領薪資試算器會上傳我的薪資資料嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。本工具為純前端單檔離線運算，所有試算都在你的裝置瀏覽器內完成，不收集、儲存或回傳任何薪資與輸入資料。結果未含所得稅扣繳等其他扣款，僅供一般試算參考。"}}]}</script>
+<style>
+:root{--bg:#f6f4ef;--surface:#fff;--surface-subtle:#faf8f4;--surface-muted:#f1ede5;--ink:#1c242b;--ink-secondary:#4c5a67;--ink-muted:#6e7c89;--border:#e3ddd2;--border-strong:#cfc6b6;--brand:#134e4a;--brand-hover:#0f3f3c;--brand-soft:#e6f3f1;--brand-border:#99d0c8;--accent:#b45309;--accent-soft:#fef3c7;--warn-bg:#fff5f5;--warn-border:#f5b5b5;--warn-ink:#991b1b;--shadow-sm:0 1px 2px rgba(28,36,43,.05);--shadow-md:0 6px 20px rgba(28,36,43,.06);--radius-md:14px;--radius-lg:20px;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-sans);background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
+.container{width:100%;max-width:960px;margin:0 auto;padding:16px 14px 48px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.nav a{padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--brand);text-decoration:none;font-size:.9rem;font-weight:600}.nav a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.hero{background:linear-gradient(135deg,#134e4a 0%,#1b655f 100%);color:#fff;border-radius:var(--radius-lg);padding:24px 20px;margin-bottom:18px;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-36px;top:-36px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.badge{display:inline-flex;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#f0fdfa}
+.hero h1{margin:0 0 8px;font-size:clamp(1.38rem,4.5vw,1.9rem);line-height:1.3}.hero p{margin:0;font-size:.92rem;color:rgba(255,255,255,.88);max-width:660px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px 16px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card-title{margin:0;font-size:1.08rem;font-weight:700}.card-subtitle{margin:2px 0 0;font-size:.84rem;color:var(--ink-muted)}
+.law-tag{font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand-border);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.field{margin-bottom:14px}.field:last-child{margin-bottom:0}
+.field-label-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+label{font-size:.9rem;font-weight:600}.field-hint{font-size:.78rem;color:var(--ink-muted)}
+.input-wrap{position:relative;display:flex;align-items:center}.input-prefix,.input-suffix{position:absolute;font-size:.9rem;font-weight:600;color:var(--ink-muted);pointer-events:none}.input-prefix{left:13px}.input-suffix{right:13px}
+input[type="number"]{width:100%;min-height:46px;padding:10px 14px;font-family:inherit;font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--surface-subtle);border:1.5px solid var(--border-strong);border-radius:10px;outline:none}
+input[type="number"].has-prefix{padding-left:48px}input[type="number"].has-suffix{padding-right:52px}
+input[type="number"]:focus{background:var(--surface);border-color:var(--brand);box-shadow:0 0 0 3px rgba(19,78,74,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{appearance:none;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink-secondary);font-family:inherit;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip:hover,.chip:focus-visible,.chip[aria-pressed="true"]{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);outline:none}
+.split-2{display:grid;grid-template-columns:1fr;gap:0 14px}
+.alert{display:flex;gap:10px;padding:12px 14px;border-radius:10px;font-size:.88rem;line-height:1.5;margin-top:12px;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-ink)}.alert[hidden]{display:none}
+.summary-card{background:#1c242b;color:#fff;border:none;display:flex;flex-direction:column;gap:14px}
+.summary-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.summary-label{font-size:.86rem;color:rgba(255,255,255,.76)}.summary-total{font-size:clamp(1.6rem,5vw,2.1rem);font-weight:800;font-variant-numeric:tabular-nums;color:#5eead4;line-height:1.2}
+.summary-subgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.summary-item{background:rgba(255,255,255,.08);border-radius:10px;padding:9px 11px}
+.summary-item-label{font-size:.76rem;color:rgba(255,255,255,.72)}.summary-item-val{font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums}
+.scenarios-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}.scenarios-grid .card{margin-bottom:0}
+.result-box{margin-top:14px;padding:13px 14px;border-radius:12px;background:var(--brand-soft);border:1px solid var(--brand-border);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.result-label{font-size:.86rem;font-weight:600;color:var(--brand)}.result-amount{font-size:1.38rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
+.grade-line{font-size:.86rem;color:var(--ink-secondary);margin:0}.grade-line strong{color:var(--ink)}
+.breakdown{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}.breakdown-title{font-size:.78rem;font-weight:700;color:var(--ink-muted);letter-spacing:.04em;margin-bottom:6px}
+.breakdown-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.breakdown-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.84rem;padding:6px 8px;background:var(--surface-subtle);border-radius:8px}
+.breakdown-desc{color:var(--ink-secondary)}.breakdown-math{display:block;font-size:.75rem;font-family:var(--font-mono);color:var(--ink-muted)}
+.breakdown-val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+details.ref{margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);padding:8px 12px}
+details.ref summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(--ink-secondary)}
+.mini-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.8rem}.mini-table th,.mini-table td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}.mini-table td:last-child,.mini-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.faq details{margin:10px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 0;font-size:.92rem;color:var(--ink-secondary)}
+.sources{font-size:.84rem;color:var(--ink-secondary)}.sources li{margin-bottom:6px;word-break:break-all}.sources a{color:var(--brand)}
+.cta-card{background:linear-gradient(135deg,#fffdf8 0%,#f3efe6 100%);border:1.5px solid #dccfb8;border-radius:var(--radius-lg);padding:22px 18px;margin:20px 0 18px;box-shadow:var(--shadow-sm)}
+.cta-eyebrow{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.cta-card h2{margin:0 0 6px;font-size:1.18rem}.cta-card p{margin:0 0 16px;font-size:.9rem;color:var(--ink-secondary)}
+.cta-actions{display:grid;grid-template-columns:1fr;gap:10px}.btn-cta{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;font-weight:700;font-size:.95rem;padding:13px 18px;border-radius:12px;text-align:center}
+.btn-cta-secondary{background:var(--surface);color:var(--brand);border:1.5px solid var(--brand)}.btn-cta-primary{background:var(--brand);color:#fff;border:1.5px solid var(--brand)}
+.disclaimer{background:var(--surface-muted);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;font-size:.82rem;color:var(--ink-secondary)}
+.disclaimer h3{margin:0 0 8px;font-size:.9rem;color:var(--ink)}.disclaimer ul{margin:0;padding-left:18px}.disclaimer li{margin-bottom:4px}
+.footer-meta{text-align:center;font-size:.76rem;color:var(--ink-muted);margin-top:14px}
+@media(min-width:720px){.container{padding:28px 24px 64px}.hero{padding:30px}.card{padding:22px}.summary-subgrid{grid-template-columns:repeat(4,1fr)}.scenarios-grid{grid-template-columns:repeat(2,1fr);align-items:start}.split-2{grid-template-columns:1fr 1fr}.cta-actions{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="container">
+  <nav class="nav" aria-label="工具導覽">
+    <a href="./index.html">加班費與特休試算器</a>
+    <a href="./severance.html">離職／資遣費結清</a>
+    <a href="./net-salary.html" aria-current="page">勞健保級距與實領薪資</a>
+    <a href="./bonus-tax.html">年終獎金扣稅試算</a>
+    <a href="./privacy.html">隱私權政策</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badges">
+      <span class="badge">2026（115 年）級距適用</span>
+      <span class="badge">最低月薪 $29,500</span>
+      <span class="badge">單檔離線・零資料回傳</span>
+    </div>
+    <h1>2026 勞健保級距與實領薪資試算器</h1>
+    <p>輸入月薪、健保眷屬人數與勞退自提率，即時對照勞保、健保、勞退三張分級表，展開每月自付額、雇主負擔與實領薪資的公式明細。</p>
+  </header>
+
+  <section class="card" aria-labelledby="input-heading">
+    <div class="card-header">
+      <div><h2 class="card-title" id="input-heading">薪資與投保設定</h2>
+      <p class="card-subtitle">適用一般受僱勞工（有一定雇主、同時參加勞保與就業保險）；月薪請填每月工資總額</p></div>
+      <span class="law-tag">2026/01/01 起</span>
+    </div>
+    <div class="field">
+      <div class="field-label-row"><label for="salary">每月工資總額（月薪）</label><span class="field-hint">2026 法定最低月薪 NT$ 29,500</span></div>
+      <div class="input-wrap"><span class="input-prefix">NT$</span>
+      <input type="number" id="salary" class="has-prefix" inputmode="numeric" min="0" step="100" value="36000"></div>
+      <div class="chips" id="salary-presets" aria-label="常用薪資快速填入"></div>
+      <div class="alert" id="min-wage-alert" role="alert" hidden><span aria-hidden="true">⚠</span><span id="min-wage-alert-text"></span></div>
+    </div>
+    <div class="split-2">
+      <div class="field">
+        <div class="field-label-row"><label for="dependents">健保眷屬人數</label><span class="field-hint">超過 3 口以 3 口計</span></div>
+        <div class="input-wrap"><input type="number" id="dependents" class="has-suffix" inputmode="numeric" min="0" max="10" step="1" value="0"><span class="input-suffix">口</span></div>
+        <div class="chips" id="dep-presets" aria-label="眷屬人數快速填入"></div>
+      </div>
+      <div class="field">
+        <div class="field-label-row"><label for="self-rate">勞退自願提繳率</label><span class="field-hint">0–6%，雇主另提 6% 不扣薪</span></div>
+        <div class="input-wrap"><input type="number" id="self-rate" class="has-suffix" inputmode="decimal" min="0" max="6" step="0.5" value="0"><span class="input-suffix">%</span></div>
+        <div class="chips" id="rate-presets" aria-label="自提率快速填入"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card summary-card" aria-labelledby="summary-heading">
+    <div class="summary-top"><div>
+      <div class="summary-label" id="summary-heading">每月實領薪資（月薪 − 勞保自付 − 健保自付 − 勞退自提）</div>
+      <div class="summary-total" id="net-salary">NT$ 0</div>
+    </div></div>
+    <div class="summary-subgrid">
+      <div class="summary-item"><div class="summary-item-label">勞保＋就保自付</div><div class="summary-item-val" id="sum-labor">NT$ 0</div></div>
+      <div class="summary-item"><div class="summary-item-label">健保自付（含眷屬）</div><div class="summary-item-val" id="sum-health">NT$ 0</div></div>
+      <div class="summary-item"><div class="summary-item-label">勞退自提（代扣）</div><div class="summary-item-val" id="sum-self">NT$ 0</div></div>
+      <div class="summary-item"><div class="summary-item-label">自付合計</div><div class="summary-item-val" id="sum-deduct">NT$ 0</div></div>
+    </div>
+  </section>
+
+  <div class="scenarios-grid">
+    <section class="card" aria-labelledby="labor-heading">
+      <div class="card-header"><div><h2 class="card-title" id="labor-heading">勞工保險＋就業保險</h2>
+      <p class="card-subtitle">普通事故 11.5%＋就業保險 1%，勞工自付 20%、雇主 70%、政府 10%</p></div>
+      <span class="law-tag">11 級</span></div>
+      <p class="grade-line" id="labor-grade"></p>
+      <div class="result-box"><span class="result-label">勞工每月自付</span><span class="result-amount" id="labor-result">NT$ 0</span></div>
+      <div class="breakdown"><div class="breakdown-title">公式明細（兩筆分別四捨五入）</div><div id="labor-breakdown"></div></div>
+      <details class="ref"><summary>查看 2026 勞保投保薪資分級表（11 級）</summary><div id="labor-table"></div></details>
+    </section>
+
+    <section class="card" aria-labelledby="health-heading">
+      <div class="card-header"><div><h2 class="card-title" id="health-heading">全民健康保險</h2>
+      <p class="card-subtitle">費率 5.17%，受僱者自付 30%、投保單位 60%、政府 10%；眷屬論口計費、上限 3 口</p></div>
+      <span class="law-tag">58 級</span></div>
+      <p class="grade-line" id="health-grade"></p>
+      <div class="result-box"><span class="result-label">本人＋眷屬每月自付</span><span class="result-amount" id="health-result">NT$ 0</span></div>
+      <div class="breakdown"><div class="breakdown-title">公式明細（本人先四捨五入，再乘人數）</div><div id="health-breakdown"></div></div>
+      <details class="ref"><summary>查看 2026 健保投保金額分級表（常用級距）</summary><div id="health-table"></div></details>
+    </section>
+
+    <section class="card" aria-labelledby="pension-heading">
+      <div class="card-header"><div><h2 class="card-title" id="pension-heading">勞工退休金（新制）</h2>
+      <p class="card-subtitle">雇主提繳不低於 6%（不扣薪）；勞工可自提 0–6%（自薪資代扣）</p></div>
+      <span class="law-tag">62 級</span></div>
+      <p class="grade-line" id="pension-grade"></p>
+      <div class="result-box"><span class="result-label">每月存入個人專戶合計</span><span class="result-amount" id="pension-result">NT$ 0</span></div>
+      <div class="breakdown"><div class="breakdown-title">公式明細</div><div id="pension-breakdown"></div></div>
+    </section>
+
+    <section class="card" aria-labelledby="employer-heading">
+      <div class="card-header"><div><h2 class="card-title" id="employer-heading">雇主每月負擔（參考）</h2>
+      <p class="card-subtitle">勞保／就保 70%、健保 60%（含平均眷口數 0.56 人）、勞退 6%；不含職災保險與工資墊償基金</p></div>
+      <span class="law-tag">雇主成本</span></div>
+      <div class="result-box"><span class="result-label">雇主總成本（月薪＋負擔）</span><span class="result-amount" id="employer-result">NT$ 0</span></div>
+      <div class="breakdown"><div class="breakdown-title">公式明細</div><div id="employer-breakdown"></div></div>
+    </section>
+  </div>
+
+  <section class="card faq" aria-labelledby="faq-heading">
+    <h2 class="card-title" id="faq-heading">常見問題：2026 勞健保級距、眷屬與勞退自提</h2>
+    <details><summary>2026 勞保費自己要扣多少？</summary>
+      <p>先依月薪對照勞保投保薪資分級表（第 1 級 29,500 元、最高第 11 級 45,800 元），再以投保薪資乘普通事故 11.5% 與就業保險 1%，各取勞工負擔 20%、分別四捨五入後相加。例如投保薪資 36,300 元，自付 835＋73＝908 元。</p></details>
+    <details><summary>2026 健保費與眷屬怎麼算？超過 3 位眷屬呢？</summary>
+      <p>健保費率 5.17%，受僱者自付 30%。先依投保金額分級表（29,500–313,000 元、58 級）算本人金額並四捨五入，再乘（1＋眷屬人數）；依全民健康保險法第 18 條，眷屬超過三口者以三口計算。</p></details>
+    <details><summary>勞退雇主 6% 會從薪水扣嗎？自提 0–6% 是什麼？</summary>
+      <p>雇主每月至少提繳月提繳工資 6% 至個人專戶，由雇主負擔、不扣薪。勞工可自願在每月工資 6% 範圍內自提，自提部分才從薪資代扣，並不計入提繳年度薪資所得課稅。</p></details>
+    <details><summary>2026 最低工資 29,500 元對級距有什麼影響？</summary>
+      <p>勞保與健保第 1 級同步調為 29,500 元；勞保原第 2 級 28,800 元刪除、全表改為 11 級（最高仍 45,800 元）；健保最高仍 313,000 元；勞退第 25 級上限改為 29,500 元，較低的部分工時級距保留，所以月薪低於 29,500 元時勞退仍依實際工資歸級、勞健保則以第 1 級 29,500 元計算。</p></details>
+    <details><summary>這個試算器會上傳我的薪資資料嗎？</summary>
+      <p>不會。純前端單檔離線運算，不收集、儲存或回傳任何輸入資料。結果未含所得稅扣繳、職災保險（雇主全額負擔）等其他項目，僅供一般試算參考。</p></details>
+  </section>
+
+  <section class="card" aria-labelledby="sources-heading">
+    <h2 class="card-title" id="sources-heading">參數來源（官方）</h2>
+    <ul class="sources">
+      <li>勞動部：因應投保薪資（月提繳）分級表修正，勞保局主動辦理逕調作業（最低工資 29,500 元、勞保第 1 級修正與第 2 級 28,800 元刪除、勞退第 25 級修正）<br><a href="https://www.mol.gov.tw/1607/1632/1640/86680/" target="_blank" rel="noopener noreferrer">https://www.mol.gov.tw/1607/1632/1640/86680/</a></li>
+      <li>勞保局：勞工保險投保薪資分級表（115 年 1 月 1 日起適用）<br><a href="https://www.bli.gov.tw/0103175.html" target="_blank" rel="noopener noreferrer">https://www.bli.gov.tw/0103175.html</a></li>
+      <li>勞保局：一般單位保險費分擔金額表（勞保普通事故及就業保險合計，自 115 年 1 月 1 日起適用）<br><a href="https://www.bli.gov.tw/0011588.htm" target="_blank" rel="noopener noreferrer">https://www.bli.gov.tw/0011588.htm</a></li>
+      <li>勞保局：勞工退休金月提繳工資分級表（115 年 1 月 1 日生效）<br><a href="https://www.bli.gov.tw/0013083.html" target="_blank" rel="noopener noreferrer">https://www.bli.gov.tw/0013083.html</a></li>
+      <li>勞保局：勞工退休金適用對象（雇主提繳率不得低於 6%、個人自願提繳率不得高於 6%）<br><a href="https://www.bli.gov.tw/0012934.html" target="_blank" rel="noopener noreferrer">https://www.bli.gov.tw/0012934.html</a></li>
+      <li>健保署：投保金額分級表（115.01.01 生效，58 級、29,500–313,000 元）<br><a href="https://www.nhi.gov.tw/ch/cp-19421-f9533-2569-1.html" target="_blank" rel="noopener noreferrer">https://www.nhi.gov.tw/ch/cp-19421-f9533-2569-1.html</a></li>
+      <li>健保署：保險費負擔金額表（三）公、民營事業、機構及有一定雇主之受僱者（115.1.1 生效；費率 5.17%、自付 30%、平均眷口數 0.56）<br><a href="https://www.nhi.gov.tw/ch/cp-19418-9eefb-2576-1.html" target="_blank" rel="noopener noreferrer">https://www.nhi.gov.tw/ch/cp-19418-9eefb-2576-1.html</a></li>
+    </ul>
+  </section>
+
+  <section class="cta-card" aria-labelledby="cta-heading">
+    <span class="cta-eyebrow">延伸實戰指南</span>
+    <h2 id="cta-heading">算完實領薪資，想進一步搞懂薪資單與勞資權益？</h2>
+    <p>《2026 勞基法自保＋加班費核對懶人手冊》系統化拆解薪資結構、加班爭議自保與實務範例。可先免費領取 0 元試讀版，或以首發價 NT$199（原價 NT$249）入手完整版。</p>
+    <div class="cta-actions">
+      <a class="btn-cta btn-cta-secondary" href="https://portaly.cc/shiuonyan/product/1XLzYkMCAuDxzSZ0vblm" target="_blank" rel="noopener noreferrer">免費領取｜0 元試讀版</a>
+      <a class="btn-cta btn-cta-primary" href="https://portaly.cc/shiuonyan/product/0lSekOqDolJXsHbBQl1k" target="_blank" rel="noopener noreferrer">立即取得｜完整版 NT$199</a>
+    </div>
+  </section>
+
+  <footer class="disclaimer" aria-labelledby="disclaimer-heading">
+    <h3 id="disclaimer-heading">免責聲明與使用說明</h3>
+    <ul>
+      <li><strong>僅供試算參考，非法律或薪資意見：</strong>本工具依 2026 年 1 月 1 日起適用之勞保、健保、勞退分級表與費率設計，適用一般受僱勞工（有一定雇主、同時參加就業保險）。職業工會會員、雇主、自營作業者、公務人員、外籍移工（不適用就業保險）等身分負擔比例不同，請以勞保局、健保署試算為準。</li>
+      <li><strong>未含項目：</strong>實領金額未扣除所得稅扣繳、補充保費、福利金、請假扣薪等其他扣款；雇主負擔未含職業災害保險（依行業別費率、雇主全額負擔）與積欠工資墊償基金。投保薪資之申報以實際月薪資總額歸級，薪資變動之調整時點依各保險規定辦理。</li>
+      <li><strong>進位說明：</strong>勞保普通事故與就業保險分別四捨五入至元後相加；健保本人金額先四捨五入再乘（1＋眷屬，眷屬上限 3 口）；勞退提繳金額四捨五入至元。實際扣繳以投保單位申報與主管機關核定為準。</li>
+      <li><strong>隱私與離線保證：</strong>純前端單檔離線執行，不會收集、儲存或回傳任何薪資與輸入資料；外部連結僅在您主動點擊時開啟。如有疑義請洽勞動部 1955 專線、勞保局或健保署。</li>
+    </ul>
+    <div class="footer-meta">2026 台灣勞健保級距與實領薪資試算器｜<a href="privacy.html">隱私權政策 Privacy Policy</a></div>
+  </footer>
+</main>
+
+<script>
+(function (root) {
+  'use strict';
+  var LABOR_GRADES = [29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800];
+  var HEALTH_GRADES = [29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,69800,72800,76500,80200,83900,87600,92100,96600,101100,105600,110100,115500,120900,126300,131700,137100,142500,147900,150000,156400,162800,169200,175600,182000,189500,197000,204500,212000,219500,228200,236900,245600,254300,263000,273000,283000,293000,303000,313000];
+  var PENSION_GRADES = [1500,3000,4500,6000,7500,8700,9900,11100,12540,13500,15840,16500,17280,17880,19047,20008,21009,22000,23100,24000,25250,26400,27600,28590].concat(HEALTH_GRADES.slice(0,38));
+  var PARAMS = Object.freeze({
+    minWage: 29500, laborOrdinaryRate: 0.115, employmentRate: 0.01,
+    laborEmployeeShare: 0.20, laborEmployerShare: 0.70, laborGovShare: 0.10,
+    healthRate: 0.0517, healthEmployeeShare: 0.30, healthEmployerShare: 0.60,
+    healthGovShare: 0.10, avgDependents: 0.56, maxDependents: 3,
+    pensionEmployerRate: 0.06, pensionSelfMaxRate: 0.06
+  });
+  function num(v){ var n = Number(v); return Number.isFinite(n) ? n : 0; }
+  function roundTWD(v){ return Math.round(num(v) + 1e-9); }
+  function gradeOf(grades, salary){
+    var s = Math.max(0, num(salary));
+    for (var i = 0; i < grades.length; i++) {
+      if (s <= grades[i]) return { grade: i + 1, base: grades[i],
+        rangeLow: i === 0 ? 0 : grades[i-1] + 1, rangeHigh: grades[i] };
+    }
+    var last = grades.length - 1;
+    return { grade: grades.length, base: grades[last], rangeLow: grades[last-1] + 1, rangeHigh: Infinity };
+  }
+  function labor(salary){
+    var g = gradeOf(LABOR_GRADES, salary);
+    function part(rate, share){ return roundTWD(g.base * rate * share); }
+    var empOrd = part(PARAMS.laborOrdinaryRate, PARAMS.laborEmployeeShare);
+    var empEmp = part(PARAMS.employmentRate, PARAMS.laborEmployeeShare);
+    var erOrd = part(PARAMS.laborOrdinaryRate, PARAMS.laborEmployerShare);
+    var erEmp = part(PARAMS.employmentRate, PARAMS.laborEmployerShare);
+    var govOrd = part(PARAMS.laborOrdinaryRate, PARAMS.laborGovShare);
+    var govEmp = part(PARAMS.employmentRate, PARAMS.laborGovShare);
+    return { grade:g.grade, base:g.base, rangeLow:g.rangeLow, rangeHigh:g.rangeHigh,
+      employeeOrdinary:empOrd, employeeEmployment:empEmp, employee:empOrd+empEmp,
+      employerOrdinary:erOrd, employerEmployment:erEmp, employer:erOrd+erEmp,
+      government:govOrd+govEmp };
+  }
+  function health(salary, dependents){
+    var g = gradeOf(HEALTH_GRADES, salary);
+    var depRaw = Math.max(0, Math.floor(num(dependents)));
+    var dep = Math.min(depRaw, PARAMS.maxDependents);
+    var perPerson = roundTWD(g.base * PARAMS.healthRate * PARAMS.healthEmployeeShare);
+    return { grade:g.grade, base:g.base, rangeLow:g.rangeLow, rangeHigh:g.rangeHigh,
+      dependents:dep, dependentsRaw:depRaw, perPerson:perPerson,
+      employee: perPerson * (1 + dep),
+      employer: roundTWD(g.base * PARAMS.healthRate * PARAMS.healthEmployerShare * (1 + PARAMS.avgDependents)),
+      government: roundTWD(g.base * PARAMS.healthRate * PARAMS.healthGovShare * (1 + PARAMS.avgDependents)) };
+  }
+  function pension(salary, selfRatePct){
+    var g = gradeOf(PENSION_GRADES, salary);
+    var rate = Math.min(Math.max(num(selfRatePct), 0), 6);
+    var employer = roundTWD(g.base * PARAMS.pensionEmployerRate);
+    var self = roundTWD(g.base * rate / 100);
+    return { grade:g.grade, base:g.base, rangeLow:g.rangeLow, rangeHigh:g.rangeHigh,
+      selfRatePct:rate, employer:employer, self:self, total:employer+self };
+  }
+  function netSalary(input){
+    var cfg = input || {};
+    var salary = Math.max(0, num(cfg.salary));
+    var l = labor(salary), h = health(salary, cfg.dependents), p = pension(salary, cfg.selfRatePct);
+    if (salary <= 0) {
+      l.employee = l.employer = 0; h.employee = h.employer = h.perPerson = 0;
+      p.employer = p.self = p.total = 0;
+    }
+    var deductions = l.employee + h.employee + p.self;
+    var employerBurden = l.employer + h.employer + p.employer;
+    return { salary:salary, labor:l, health:h, pension:p,
+      deductions:deductions, net:salary - deductions,
+      employerBurden:employerBurden, employerCost:salary + employerBurden,
+      belowMinWage: salary > 0 && salary < PARAMS.minWage };
+  }
+  var Calc = { PARAMS:PARAMS, LABOR_GRADES:LABOR_GRADES, HEALTH_GRADES:HEALTH_GRADES,
+    PENSION_GRADES:PENSION_GRADES, roundTWD:roundTWD, gradeOf:gradeOf,
+    labor:labor, health:health, pension:pension, netSalary:netSalary };
+  root.Calc = Calc;
+  if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
+
+  if (typeof document === 'undefined') return;
+  function fmt(n){ return 'NT$ ' + Math.round(n).toLocaleString('en-US'); }
+  function numFmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function $(id){ return document.getElementById(id); }
+  function rangeText(g){
+    if (g.rangeHigh === Infinity) return numFmt(g.rangeLow) + ' 元以上';
+    if (g.rangeLow === 0) return numFmt(g.rangeHigh) + ' 元以下';
+    return numFmt(g.rangeLow) + '–' + numFmt(g.rangeHigh) + ' 元';
+  }
+  function rows(list){
+    return '<ul class="breakdown-list">' + list.map(function(r){
+      return '<li class="breakdown-row"><span class="breakdown-desc">' + r[0] +
+        '<span class="breakdown-math">' + r[1] + '</span></span>' +
+        '<span class="breakdown-val">' + fmt(r[2]) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function table(grades, limit){
+    var shown = limit ? grades.slice(0, limit) : grades;
+    var html = '<table class="mini-table"><thead><tr><th>等級</th><th>月薪資總額</th><th>投保金額</th></tr></thead><tbody>';
+    shown.forEach(function(base, i){
+      var g = gradeOf(grades, base);
+      html += '<tr><td>第 ' + (i+1) + ' 級</td><td>' + rangeText(g) + '</td><td>' + numFmt(base) + '</td></tr>';
+    });
+    if (limit && grades.length > limit) {
+      var last = gradeOf(grades, grades[grades.length-1] + 1);
+      html += '<tr><td>…</td><td>（中間級距略，完整 58 級見健保署分級表）</td><td>…</td></tr>' +
+        '<tr><td>第 ' + grades.length + ' 級</td><td>' + rangeText(last) + '</td><td>' + numFmt(grades[grades.length-1]) + '</td></tr>';
+    }
+    return html + '</tbody></table>';
+  }
+  $('labor-table').innerHTML = table(LABOR_GRADES);
+  $('health-table').innerHTML = table(HEALTH_GRADES, 16);
+
+  function chips(el, values, target, suffix){
+    values.forEach(function(v){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = (suffix ? v + suffix : numFmt(v));
+      b.addEventListener('click', function(){ $(target).value = v; update(); });
+      el.appendChild(b);
+    });
+  }
+  chips($('salary-presets'), [29500, 36000, 42000, 45800, 60000, 100000], 'salary');
+  chips($('dep-presets'), [0,1,2,3], 'dependents', ' 口');
+  chips($('rate-presets'), [0,1,2,3,4,5,6], 'self-rate', '%');
+
+  function update(){
+    var salary = num($('salary').value);
+    var dep = num($('dependents').value);
+    var rate = num($('self-rate').value);
+    var r = netSalary({ salary:salary, dependents:dep, selfRatePct:rate });
+    var alertBox = $('min-wage-alert');
+    if (r.belowMinWage) {
+      alertBox.hidden = false;
+      $('min-wage-alert-text').textContent = '輸入月薪低於 2026 年法定最低月薪 NT$ 29,500（差額 NT$ ' +
+        numFmt(PARAMS.minWage - salary) + '）。全時工作者月薪不得低於最低工資；以下勞保、健保仍以第 1 級 29,500 元計算，勞退依實際工資歸級。';
+    } else { alertBox.hidden = true; }
+
+    $('net-salary').textContent = fmt(r.net);
+    $('sum-labor').textContent = fmt(r.labor.employee);
+    $('sum-health').textContent = fmt(r.health.employee);
+    $('sum-self').textContent = fmt(r.pension.self);
+    $('sum-deduct').textContent = fmt(r.deductions);
+
+    $('labor-grade').innerHTML = '月薪落入 <strong>第 ' + r.labor.grade + ' 級</strong>（' + rangeText(r.labor) +
+      '），月投保薪資 <strong>' + fmt(r.labor.base) + '</strong>';
+    $('labor-result').textContent = fmt(r.labor.employee);
+    $('labor-breakdown').innerHTML = rows([
+      ['普通事故保險（勞工 20%）', numFmt(r.labor.base) + ' × 11.5% × 20%', r.labor.employeeOrdinary],
+      ['就業保險（勞工 20%）', numFmt(r.labor.base) + ' × 1% × 20%', r.labor.employeeEmployment],
+      ['雇主負擔 70%（參考）', numFmt(r.labor.base) + ' × (11.5%＋1%) × 70%（分開進位）', r.labor.employer],
+      ['政府補助 10%（參考）', numFmt(r.labor.base) + ' × (11.5%＋1%) × 10%（分開進位）', r.labor.government]
+    ]);
+
+    $('health-grade').innerHTML = '月薪落入 <strong>第 ' + r.health.grade + ' 級</strong>（' + rangeText(r.health) +
+      '），月投保金額 <strong>' + fmt(r.health.base) + '</strong>' +
+      (r.health.dependentsRaw > 3 ? '；眷屬 ' + r.health.dependentsRaw + ' 口以 3 口計' : '');
+    $('health-result').textContent = fmt(r.health.employee);
+    $('health-breakdown').innerHTML = rows([
+      ['本人（自付 30%）', numFmt(r.health.base) + ' × 5.17% × 30%', r.health.perPerson],
+      ['眷屬 ' + r.health.dependents + ' 口', numFmt(r.health.perPerson) + ' × ' + r.health.dependents + ' 口', r.health.perPerson * r.health.dependents],
+      ['投保單位負擔 60%（參考）', numFmt(r.health.base) + ' × 5.17% × 60% × 1.56（含平均眷口數 0.56）', r.health.employer],
+      ['政府補助 10%（參考）', numFmt(r.health.base) + ' × 5.17% × 10% × 1.56', r.health.government]
+    ]);
+
+    $('pension-grade').innerHTML = '月薪落入 <strong>第 ' + r.pension.grade + ' 級</strong>（' + rangeText(r.pension) +
+      '），月提繳工資 <strong>' + fmt(r.pension.base) + '</strong>';
+    $('pension-result').textContent = fmt(r.pension.total);
+    $('pension-breakdown').innerHTML = rows([
+      ['雇主提繳 6%（不扣薪）', numFmt(r.pension.base) + ' × 6%', r.pension.employer],
+      ['勞工自提 ' + r.pension.selfRatePct + '%（代扣）', numFmt(r.pension.base) + ' × ' + r.pension.selfRatePct + '%', r.pension.self]
+    ]);
+
+    $('employer-result').textContent = fmt(r.employerCost);
+    $('employer-breakdown').innerHTML = rows([
+      ['月薪', '約定每月工資總額', r.salary],
+      ['勞保＋就保雇主 70%', '投保薪資 ' + numFmt(r.labor.base) + ' 元級距', r.labor.employer],
+      ['健保投保單位 60%', '投保金額 ' + numFmt(r.health.base) + ' 元級距 × 1.56 人', r.health.employer],
+      ['勞退雇主提繳 6%', '月提繳工資 ' + numFmt(r.pension.base) + ' 元級距', r.pension.employer]
+    ]);
+  }
+  ['salary','dependents','self-rate'].forEach(function(id){
+    $(id).addEventListener('input', update);
+  });
+  update();
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+</body>
+</html>
